@@ -139,3 +139,99 @@ body:before{display:none}
 @media(max-width:800px){.hero h1{font-size:clamp(42px,9vw,60px)}.hero-lead{font-size:17px}.hero-description{font-size:15px}}
 .hero-photo-image.hero-entrance img{animation:hero-portrait-pulse 4s ease-in-out 2.2s infinite!important}
 @keyframes hero-portrait-pulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.025)}}
+
+/* Project proof points and links complement the existing project cards. */
+.tile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid #292929}
+.tile-fact{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tile-fact:nth-child(3):last-child{grid-column:1/-1}
+.tile-fact strong{color:#f1f5ff;font-size:18px;letter-spacing:-.025em}
+.tile-fact span{color:#a9b4c8;font-size:12px;line-height:1.4}
+.tile-details h4{margin:0 0 12px;color:#f1f5ff;font-size:14px}
+.tile-details ul{margin:0 0 18px}
+.tile-details .project-links{display:flex;gap:18px;flex-wrap:wrap}
+.tile-details .project-links a,.tile-domain{display:inline-flex;align-items:center;gap:5px}
+.tile-domain{margin-top:14px;color:#9bbef6;font-size:12px;overflow-wrap:anywhere}
+
+/* Keep cards and their proof points aligned within each row. */
+.project-cards{align-items:stretch}
+.project-tile{display:flex;flex-direction:column}
+.project-tile:not([open]) summary{flex:1}
+.project-tile summary{display:flex;flex-direction:column}
+.tile-body{display:flex;flex:1;flex-direction:column}
+.tile-facts{margin-top:auto}
+.tile-tags{padding-bottom:20px}
+
+/* Compact the project overview; technical details remain inside each card. */
+.tile-body{padding:20px}
+.tile-body>p{min-height:0;margin:14px 0;font-size:13px;line-height:1.5}
+.tile-facts{gap:10px;margin-top:0;padding-top:12px}
+.tile-fact strong{font-size:15px}
+.tile-fact span{font-size:11px}
+.tile-footer{margin-top:auto;padding-top:13px}
+.tile-details .tile-tags{padding-bottom:0}
+.tile-preview-tags{padding-bottom:14px}
+.tile-preview-tags span{padding:4px 8px}
+.tile-website{display:flex;align-items:center;gap:5px;color:#999;font-size:12px;overflow-wrap:anywhere}
+.tile-website:hover{color:#73a9ff}
+.tile-title>div:nth-child(2){min-width:0}
+.tile-title h3{overflow-wrap:anywhere}
+.tile-arrow{align-self:flex-start;display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:8px;background:#2875ed;color:#fff}
+.tile-facts{margin-top:auto}
+.tile-fact:nth-child(2){text-align:right;align-items:flex-end}
+.project-tile summary:focus-visible{outline:2px solid #73a9ff;outline-offset:-3px}
+.tile-body{gap:0}
+
+/* Fill the preview with the project image rather than shrinking it inside padding. */
+.tile-image>img{inset:0!important;width:100%!important;height:100%!important;min-height:0;padding:0;object-fit:cover;object-position:top;transform:none!important;opacity:1}
+
+.reference-job .job-points{display:block;margin:18px 0 0;padding-left:20px;color:#aaa}
+.reference-job .job-points li{padding:0;margin:0 0 10px;font-size:13px;line-height:1.55}
+.reference-job .job-points li::marker{color:#5699ff}
+.hero-english{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.hero-english>span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.hero-english .language-flag{display:block;width:16px;height:11px;border-radius:2px;flex:none}
+.hero h1{white-space:nowrap;font-size:clamp(29px,3.4vw,48px)}
+@media(max-width:800px){.hero h1{font-size:clamp(26px,7vw,48px)}}
+@media (min-width:801px) and (max-width:1100px){
+  .topbar{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 18px}
+  .topbar nav{order:3;width:100%;justify-content:space-between;overflow-x:auto;padding-top:4px}
+  .header-contact{margin-left:auto}
+}
+
+/* Mobile layout for the current portfolio sections. */
+@media (max-width: 800px) {
+  html { scroll-padding-top: 20px; }
+  .topbar { position: relative; top: auto; display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 14px 16px; }
+  .topbar .header-contact { display: none; }
+  .topbar .language-switch { margin: 0; }
+  .topbar nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px 18px; width: 100%; padding: 10px 0 0; border-top: 1px solid #252525; overflow: visible; }
+  .topbar nav a { display: inline-flex; align-items: center; min-height: 36px; font-size: 12px; white-space: nowrap; }
+  .hero { gap: 20px; padding-top: 48px; padding-bottom: 64px; }
+  .hero-copy { width: 100%; min-width: 0; }
+  .hero h1 { white-space: normal; line-height: 1.1; margin-bottom: 20px; }
+  .hero-english { gap: 10px 16px; line-height: 1.5; }
+  .hero-actions { flex-wrap: wrap; }
+  .hero-actions a { min-height: 48px; }
+  .hero-photo { transform: none; margin-top: 0; }
+  .scroll-cue { display: none; }
+  .section { padding-block: 64px; }
+  .projects-title { margin-bottom: 36px; }
+  .projects-title h2 { line-height: 1.1; }
+  .story-card, .reference-job { padding: 24px; }
+  .story-card p, .story-card p:first-child { font-size: 16px; line-height: 1.65; }
+  .contact-bottom .email { max-width: 100%; font-size: clamp(14px, 4vw, 18px); overflow-wrap: anywhere; }
+  .contact-bottom .email svg { flex: none; }
+}
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 32px); }
+  .topbar { gap: 8px; }
+  .topbar nav { gap: 2px 16px; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-actions a { padding: 12px 10px; font-size: 13px; white-space: normal; text-align: center; }
+  .hero-technologies { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 300px); }
+  .hero-technologies div { width: auto; }
+  .about-tabs { max-width: 100%; }
+  .about-tabs a { padding: 11px 18px; }
+  .tile-image { height: auto; aspect-ratio: 16 / 10; }
+  .contact-bottom > div { gap: 18px; }
+}

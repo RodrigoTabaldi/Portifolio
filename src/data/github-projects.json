@@ -1,5 +1,57 @@
 [
   {
+    "repo": "57brasil",
+    "description": "",
+    "website": "",
+    "language": "C#",
+    "readme": "/readmes/57brasil.md",
+    "images": [
+      {
+        "src": "/github/57brasil/71b34581d67c5ecc.png",
+        "alt": "logo-57brasil-4k.png",
+        "source": "https://raw.githubusercontent.com/RodrigoTabaldi/57brasil/main/apps/storefront/public/logo-57brasil-4k.png"
+      },
+      {
+        "src": "/github/57brasil/97271a14145eca50.png",
+        "alt": "banner-57brasil.png",
+        "source": "https://raw.githubusercontent.com/RodrigoTabaldi/57brasil/main/apps/storefront/public/banner-57brasil.png"
+      },
+      {
+        "src": "/github/57brasil/608d2c09d7787c37.png",
+        "alt": "pastilha-de-freio.png",
+        "source": "https://raw.githubusercontent.com/RodrigoTabaldi/57brasil/main/apps/storefront/public/demo-products/pastilha-de-freio.png"
+      },
+      {
+        "src": "/github/57brasil/1b2b2c2a0fa0d5a7.png",
+        "alt": "filtro-de-oleo.png",
+        "source": "https://raw.githubusercontent.com/RodrigoTabaldi/57brasil/main/apps/storefront/public/demo-products/filtro-de-oleo.png"
+      },
+      {
+        "src": "/github/57brasil/7d28aa82cb2e6c6f.png",
+        "alt": "amortecedor.png",
+        "source": "https://raw.githubusercontent.com/RodrigoTabaldi/57brasil/main/apps/storefront/public/demo-products/amortecedor.png"
+      },
+      {
+        "src": "/github/57brasil/c5d4fe3e3119968c.png",
+        "alt": "bateria.png",
+        "source": "https://raw.githubusercontent.com/RodrigoTabaldi/57brasil/main/apps/storefront/public/demo-products/bateria.png"
+      }
+    ],
+    "source": "https://github.com/RodrigoTabaldi/57brasil",
+    "branch": "main",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "ASP.NET",
+      ".NET",
+      "PostgreSQL",
+      "Redis",
+      "RabbitMQ",
+      "Docker"
+    ]
+  },
+  {
     "repo": "TriarCompleto",
     "description": "Cross-platform and Web Site health screening system built with .NET MAUI, ASP.NET Core, SQL Server and Redis, with JWT authentication, encryption and automated scoring.",
     "website": "",

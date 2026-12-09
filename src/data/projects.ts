@@ -22,13 +22,31 @@ export type Project = {
 
 const featuredProjects: Project[] = [
   {
+    slug: "57brasil",
+    name: "57 Brasil Autopeças",
+    title: "57 Brasil · Loja de autopeças",
+    category: "Full Stack",
+    tagline: "Uma loja online de autopeças com 4 mil clientes.",
+    description: "Loja online completa de autopeças com 4 mil clientes. Reúne busca de peças por veículo, carrinho e cotação de frete, com infraestrutura preparada para pagamentos e processamento de pedidos.",
+    image: "/images/57brasil-capa.png",
+    cover: "/github/57brasil/71b34581d67c5ecc.png",
+    coverLabel: "Identidade visual",
+    imageLabel: "Página inicial do projeto",
+    stack: ["Next.js", "React", "TypeScript", "ASP.NET", ".NET", "PostgreSQL", "Redis", "RabbitMQ", "Docker"],
+    highlights: ["Infraestrutura de pagamentos com adaptador Mercado Pago, webhook e worker para processamento assíncrono.", "Catálogo com busca por veículo, carrinho e cotação de frete via Melhor Envio.", "Administração autenticada e reserva transacional de estoque implementada como serviço interno."],
+    status: "Em desenvolvimento. Checkout e fluxo comercial completo ainda não estão disponíveis; imagens e valores são demonstrativos.",
+    repo: "57brasil",
+    website: "https://57brasil.com.br",
+    accent: "#e64832",
+  },
+  {
     slug: "vistora",
     name: "Vistora",
     title: "Vistora · SaaS para vistorias imobiliárias",
     category: "Full Stack",
     tagline: "Vistorias organizadas. Do imóvel ao laudo.",
     description:
-      "Plataforma multiempresa para vistorias imobiliárias, com checklists reutilizáveis, evidências fotográficas e geração de laudos.",
+      "Plataforma para imobiliárias organizarem vistorias de entrada e saída, reunindo imóveis, checklists e fotos em um só lugar. Gera laudos e permite acompanhar as alterações entre vistorias, com acesso separado para cada empresa.",
     image: "/images/vistora.png",
     cover: "/images/vistora-logo.png",
     coverLabel: "Identidade visual",
@@ -51,7 +69,7 @@ const featuredProjects: Project[] = [
     category: "Full Stack",
     tagline: "Triagem guiada, na web e no aplicativo.",
     description:
-      "Software com site web e aplicativo para triagens fonoaudiológicas, desenvolvido com foco em ampliar o acesso em todo o Brasil. Reúne questionários, pontuação e histórico em modos local e conectado.",
+      "Ferramenta de triagem desenvolvida em parceria com o curso de Fonoaudiologia da Universidade Federal de Rondonópolis (UFR) e já utilizada no Brasil. Reúne questionários, pontuação e histórico na web e em aplicativo, com modos individual e em grupo para apoiar o acompanhamento.",
     image: "/images/triar.png",
     cover: "/images/triar-logo.png",
     coverLabel: "Identidade visual",
@@ -74,7 +92,7 @@ const featuredProjects: Project[] = [
     category: "IA & Governança",
     tagline: "Autonomia de agentes, com limites claros.",
     description:
-      "MVP de fintech voltado à governança de agentes de IA: autonomia com políticas, limites de orçamento, aprovação humana e rastreabilidade das decisões.",
+      "Plataforma de governança para agentes de IA no contexto financeiro. Avalia solicitações conforme políticas e limites definidos, registra as decisões e permite exigir aprovação humana, dando mais controle e rastreabilidade à atuação dos agentes.",
     image: "/images/voytek.png",
     cover: "/images/voytek-logo.png",
     coverLabel: "Identidade visual",
@@ -97,7 +115,7 @@ const featuredProjects: Project[] = [
     category: "Full Stack",
     tagline: "Clareza para decidir sobre as finanças.",
     description:
-      "Gestão financeira com fluxo de caixa, planejamento de dívidas, simulações e relatórios para pessoas e pequenos negócios.",
+      "Sistema de gestão financeira para pessoas e pequenos negócios acompanharem transações e fluxo de caixa. Reúne relatórios, simulações e planejamento de dívidas, permitindo comparar estratégias de pagamento e tomar decisões com mais clareza.",
     image: "/images/kronos-home.png",
     imageLabel: "Identidade visual",
     stack: ["React", "TypeScript", "NestJS", "Firebase"],
@@ -119,7 +137,7 @@ const featuredProjects: Project[] = [
     category: "Frontend",
     tagline: "Informação acessível para quem cuida.",
     description:
-      "Guia educacional sobre os sete estágios da escala FAST, com orientações práticas para familiares e cuidadores.",
+      "Premiado pela Universidade Federal de Rondonópolis (UFR), o FASTcare é um site de orientação sobre demência em idosos, criado em parceria com o curso de Fonoaudiologia da UFR para apoiar familiares e cuidadores. Apresenta os sete estágios da escala FAST com orientações práticas, checklist e glossário, sendo utilizado por cuidadores e instituições de saúde no Brasil.",
     image: "/images/fastcare-home.png",
     cover: "/images/fastcare-logo.png",
     coverLabel: "Identidade visual",
@@ -138,12 +156,12 @@ const featuredProjects: Project[] = [
   },
   {
     slug: "atlas",
-    name: "Atlas de Morfologia UFR",
-    title: "Atlas UFR · Plataforma visual de ensino em morfologia",
+    name: "Atlas de Morfologia da Universidade Federal de Rondonópolis (UFR)",
+    title: "Atlas da Universidade Federal de Rondonópolis (UFR) · Plataforma visual de ensino em morfologia",
     category: "Frontend",
     tagline: "Conhecimento que ganha forma.",
     description:
-      "Atlas digital de morfologia com catálogo visual, glossário pesquisável e conteúdos organizados por área de estudo.",
+      "Atlas digital de morfologia desenvolvido em parceria com o curso de Medicina da Universidade Federal de Rondonópolis (UFR) e já utilizado por estudantes. Reúne um catálogo visual e um glossário pesquisável para apoiar o estudo de Citologia, Histologia, Embriologia e Anatomia.",
     image: "/images/atlas.png",
     cover: "/images/atlas-cover.png",
     coverLabel: "Capa do projeto",

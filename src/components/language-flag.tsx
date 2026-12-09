@@ -1,4 +1,4 @@
-export function LanguageFlag({ country }: { country: "br" | "pt" | "us" | "gb" }) {
+export function LanguageFlag({ country }: { country: "br" | "pt" | "us" | "gb" | "de" }) {
   return (
     <svg viewBox="0 0 30 20" className="language-flag" aria-hidden="true" focusable="false">
       {country === "br" ? (
@@ -7,6 +7,12 @@ export function LanguageFlag({ country }: { country: "br" | "pt" | "us" | "gb" }
           <path fill="#ffdf00" d="m15 2 12 8-12 8L3 10z" />
           <circle cx="15" cy="10" r="5" fill="#012169" />
           <path d="M10.3 8.5q5-1 9.2 3" fill="none" stroke="#fff" strokeWidth="1" />
+        </>
+      ) : country === "de" ? (
+        <>
+          <path fill="#151515" d="M0 0h30v7H0z" />
+          <path fill="#d00" d="M0 7h30v6H0z" />
+          <path fill="#ffce00" d="M0 13h30v7H0z" />
         </>
       ) : country === "pt" ? (
         <>
