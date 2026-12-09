@@ -10,11 +10,14 @@ function mount(file, component, { mobile = true, reduced = false } = {}) {
   let intersect;
   let cleanup;
   let rebuilds = 0;
+  let sceneTime = 0;
   const frames = new Map();
   const listeners = new Map();
   let nextFrame = 0;
   const context = new Proxy({}, {
-    get: (_, key) => key === 'fill' || key === 'drawArrays' ? () => draws++
+    get: (_, key) => key === 'getUniformLocation' ? (_, name) => name
+      : key === 'uniform4f' ? (location, _x, _y, z) => { if (location === 'u_scene') sceneTime = z; }
+      : key === 'fill' || key === 'drawArrays' ? () => draws++
       : key === 'getShaderParameter' || key === 'getProgramParameter' ? () => true
       : key.startsWith('create') ? () => ({}) : () => {},
     set: () => true,
@@ -49,7 +52,7 @@ function mount(file, component, { mobile = true, reduced = false } = {}) {
   }).outputText, sandbox);
   sandbox.exports[component]({});
   return {
-    canvas, frames, get draws() { return draws; }, cleanup: () => cleanup(),
+    canvas, frames, get draws() { return draws; }, get sceneTime() { return sceneTime; }, cleanup: () => cleanup(),
     get rebuilds() { return rebuilds; },
     contextLost: () => {
       let prevented = false;
@@ -128,5 +131,16 @@ const desktop = mount(silkFile, 'SilkBackground', { mobile: false });
 assert.equal(desktop.canvas.width, 780, 'Desktop resolution must retain its existing DPR cap');
 desktop.tick(100); desktop.tick(116);
 assert.equal(desktop.draws, 2, 'Desktop must retain full frame rate');
+const beforeSlowFrame = desktop.sceneTime;
+desktop.tick(616);
+assert.ok(desktop.sceneTime - beforeSlowFrame > 0.09, 'Slow frames must not slow the animation clock');
 desktop.cleanup();
+const mesh = mount('src/components/mesh-background.tsx', 'MeshBackground');
+mesh.tick(100); mesh.tick(134);
+assert.equal(mesh.draws, 2, 'Mesh background must render animated frames');
+mesh.visibility(false);
+assert.equal(mesh.frames.size, 0, 'Mesh background must pause in hidden tabs');
+mesh.visibility(true); mesh.tick(200);
+assert.equal(mesh.draws, 3, 'Mesh background must resume when the tab returns');
+mesh.cleanup();
 console.log('Verified mobile animation limits, offscreen/hidden pauses, reduced motion and desktop behavior.');

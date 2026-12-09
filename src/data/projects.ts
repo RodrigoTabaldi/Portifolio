@@ -98,7 +98,7 @@ const featuredProjects: Project[] = [
     tagline: "Clareza para decidir sobre as finanças.",
     description:
       "Gestão financeira com fluxo de caixa, planejamento de dívidas, simulações e relatórios para pessoas e pequenos negócios.",
-    image: "/images/kronos.png",
+    image: "/images/kronos-home.png",
     imageLabel: "Identidade visual",
     stack: ["React", "TypeScript", "NestJS", "Firebase"],
     highlights: [
@@ -120,7 +120,7 @@ const featuredProjects: Project[] = [
     tagline: "Informação acessível para quem cuida.",
     description:
       "Guia educacional sobre os sete estágios da escala FAST, com orientações práticas para familiares e cuidadores.",
-    image: "/images/fastcare.webp",
+    image: "/images/fastcare-home.png",
     cover: "/images/fastcare-logo.png",
     coverLabel: "Identidade visual",
     imageLabel: "Ilustração do projeto",

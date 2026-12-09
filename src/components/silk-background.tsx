@@ -221,7 +221,7 @@ export function SilkBackground() {
     const gl = canvas?.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false });
     if (!canvas || !gl) return;
     const mobile = window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
-    const frameInterval = reduceMotion ? 1000 / 10 : mobile ? 1000 / 30 : 0;
+    const frameInterval = reduceMotion ? 1000 / 20 : mobile ? 1000 / 30 : 0;
 
     const compile = (type: number, source: string) => {
       const shader = gl.createShader(type);
@@ -274,8 +274,8 @@ export function SilkBackground() {
     resize();
 
     gl.uniform3fv(locations.colors, new Float32Array([
-      0.008, 0.004, 0.039, 0.016, 0.020, 0.180, 0.102, 0.345, 0.804, 0.290, 0.604, 1.0,
-      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0.043, 0.067, 0.157, 0.000, 0.043, 0.498, 0.016, 0.122, 0.404, 0.004, 0.114, 0.420,
+      0.043, 0.067, 0.157, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     ]));
     gl.uniform4f(locations.shape, 1.26, 0.28, 0.50, 0.00);
     gl.uniform4f(locations.surface, 2.40, 1.11, 0.00, 1.00);
@@ -293,9 +293,9 @@ export function SilkBackground() {
       if (document.hidden || contextLost) return;
       frame = requestAnimationFrame(render);
       if (previous && now - previous < frameInterval) return;
-      if (previous) elapsed += Math.min(now - previous, 100);
+      if (previous) elapsed += now - previous;
       previous = now;
-      gl.uniform4f(locations.scene, canvas.width, canvas.height, (elapsed / 1000) * (reduceMotion ? 0.12 : 0.58), 4.0);
+      gl.uniform4f(locations.scene, canvas.width, canvas.height, (elapsed / 1000) * (reduceMotion ? 0.25 : 0.65), 5.0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     const onVisibility = () => {
