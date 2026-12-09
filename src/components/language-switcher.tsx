@@ -25,6 +25,18 @@ for (const project of projects) {
 }
 
 Object.assign(translations, {
+  "POSTAGENS": "POSTS", "Histórias e": "Stories &", "conquistas": "achievements", "Uma conquista para o FASTcare": "A milestone for FASTcare", "FASTcare · Universidade Federal de Rondonópolis (UFR)": "FASTcare · Federal University of Rondonópolis (UFR)",
+  "Muito feliz em compartilhar essa conquista com o FASTcare, projeto que desenvolvemos na Universidade Federal de Rondonópolis (UFR).": "I'm delighted to share this milestone for FASTcare, a project we developed at the Federal University of Rondonópolis (UFR).",
+  "O FASTcare é uma plataforma web voltada à orientação sobre a demência em idosos, com o objetivo de disponibilizar informações acessíveis para familiares e cuidadores.": "FASTcare is a web platform offering accessible guidance about dementia in older adults for families and caregivers.",
+  "Tive a oportunidade de participar do desenvolvimento da plataforma em um trabalho interdisciplinar com as áreas de Fonoaudiologia e Terapia Ocupacional, unindo tecnologia e saúde para enfrentar um problema real da sociedade.": "I had the opportunity to help develop the platform through interdisciplinary work with speech-language pathology and occupational therapy, bringing technology and healthcare together to address a real social challenge.",
+  "Conquistar o 3º lugar nesse edital foi um reconhecimento muito especial para toda a equipe e mostrou como a tecnologia pode ir além do código e gerar impacto na vida das pessoas.": "Winning third place in this competition was a special recognition for the whole team and showed how technology can go beyond code and make a difference in people's lives.",
+  "Agradeço a todos que fizeram parte desse projeto!": "Thank you to everyone who was part of this project!",
+  "Fotos do projeto FASTcare": "FASTcare project photos",
+  "Equipe do FASTcare na premiação do Desafio de Impacto Social da UFR": "FASTcare team at the UFR Social Impact Challenge awards",
+  "Apresentação do FASTcare em evento da UFR": "FASTcare presentation at a UFR event",
+  "Participantes reunidos no Desafio de Impacto Social da UFR": "Participants at the UFR Social Impact Challenge",
+  "Integrantes da equipe do FASTcare reunidos no evento": "FASTcare team members at the event",
+  "Equipe do FASTcare reunida durante o desenvolvimento do projeto": "FASTcare team meeting during project development",
   "Desenvolvimento de sistemas web, arquitetura de software e infraestrutura de pagamentos.": "Web systems development, software architecture, and payment infrastructure.",
   "Português nativo · Inglês avançado · Alemão básico": "Native Portuguese · Advanced English · Basic German",
   "Português nativo": "Native Portuguese",
@@ -122,7 +134,8 @@ export function LanguageSwitcher() {
     const root = document.querySelector("main");
     const header = document.querySelector("header.topbar");
     const footer = document.querySelector("footer.site-footer");
-    for (const container of [header, root, footer]) {
+    const containers = [header, root, footer].filter((container): container is Element => container !== null);
+    const translate = () => { for (const container of containers) {
       if (!container) continue;
       const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
@@ -148,7 +161,11 @@ export function LanguageSwitcher() {
           element.setAttribute(name, language !== "pt" ? translated : original);
         }
       });
-    }
+    } };
+    translate();
+    const observer = new MutationObserver(translate);
+    containers.forEach(container => observer.observe(container, { childList: true, subtree: true }));
+    return () => observer.disconnect();
   }, [language]);
   return <div className="language-switch" role="group" aria-label="Idioma / Language / Sprache"><button type="button" onClick={() => chooseLanguage("pt")} aria-pressed={language === "pt"} lang="pt"><span className="language-flags"><LanguageFlag country="br" /></span><span>Português</span></button><button type="button" onClick={() => chooseLanguage("en")} aria-pressed={language === "en"} lang="en"><span className="language-flags"><LanguageFlag country="us" /></span><span>English</span></button><button type="button" onClick={() => chooseLanguage("de")} aria-pressed={language === "de"} lang="de"><span className="language-flags"><LanguageFlag country="de" /></span><span>Deutsch</span></button></div>;
 }

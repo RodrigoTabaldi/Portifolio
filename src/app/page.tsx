@@ -5,6 +5,7 @@ import { AboutReference } from "@/components/about-reference";
 import { Education } from "@/components/education";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LanguageFlag } from "@/components/language-flag";
+import { FastcarePost } from "@/components/fastcare-post";
 import { MinimalistHeroCopy, MinimalistHeroPortrait } from "@/components/ui/minimalist-hero";
 
 export default function Home() {
@@ -16,7 +17,7 @@ export default function Home() {
 
       <ProjectShowcase />
       <Education />
-      <section className="blog wrap section" id="blog"><h2>Postagens</h2></section>
+      <FastcarePost />
       <section className="contact" id="contato"><div className="wrap"><div className="section-label light"><span>06 / CONTATO</span><span>VAMOS CRIAR ALGO JUNTOS?</span></div><p className="eyebrow">TEM UMA IDEIA OU OPORTUNIDADE?</p><h2>Vamos fazer<br /><em>acontecer.</em> <span>↗</span></h2><div className="contact-bottom"><a className="email" href="mailto:rodrigotabaldi01@gmail.com">rodrigotabaldi01@gmail.com <ArrowUpRight size={22} /></a><div><a href="https://github.com/RodrigoTabaldi" target="_blank" rel="noreferrer"><Github size={17} /> GitHub ↗</a><a href="https://www.linkedin.com/in/rodrigotabaldi/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn ↗</a><a href="https://wa.me/5566996308666" target="_blank" rel="noreferrer">WhatsApp ↗</a></div></div></div></section>
     </main>
     <footer className="site-footer">
