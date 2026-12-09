@@ -1,99 +1,19 @@
-"use client";
-
-import Image from "next/image";
-import { ArrowUp, ArrowUpRight, Github, Languages, Linkedin, Mail, MessageCircle } from "lucide-react";
-import { Navigation } from "@/components/navigation";
-import { Motion } from "@/components/motion";
-import { Projects } from "@/components/projects";
-import { StackSection } from "@/components/stack-section";
-import { Experiences } from "@/components/experiences";
-import { FeaturedStack } from "@/components/featured-stack";
-import { ShinyButton } from "@/components/ui/shiny-button";
-import { useLanguage } from "@/components/language-provider";
+﻿import Image from "next/image";
+import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { projects } from "@/data/projects";
+import { AboutReference } from "@/components/about-reference";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export default function Home() {
-  const { language } = useLanguage();
-  const english = language === "en";
-
-  return (
-    <>
-      <a className="skip-link" href="#conteudo">
-        {english ? "Skip to content" : "Pular para o conteúdo"}
-      </a>
-      <Navigation />
-      <main id="conteudo">
-        <section className="hero" id="inicio" aria-labelledby="hero-title">
-          <div className="container hero-layout">
-            <div className="hero-copy">
-              <h1 id="hero-title">Rodrigo Tabaldi</h1>
-              <p className="hero-description">
-                {english ? (
-                  <><strong>Software Engineer</strong> · Backend · Full Stack, focused on building scalable software products and modern web applications.</>
-                ) : (
-                  <><strong>Engenheiro de Software</strong> · Backend · Full Stack, focado em construir produtos de software escaláveis e aplicações web modernas.</>
-                )}
-              </p>
-              <p className="hero-language">
-                <Languages size={16} strokeWidth={1.7} aria-hidden="true" />
-                <span>{english ? "Advanced English" : "Inglês avançado"}</span>
-              </p>
-              <FeaturedStack />
-              <div className="hero-actions">
-                <div className="hero-primary-actions">
-                  <ShinyButton className="hero-compact button-primary" label={english ? "View projects" : "Ver projetos"} href="#projetos">
-                    {english ? "View projects" : "Ver projetos"} <ArrowUpRight size={18} />
-                  </ShinyButton>
-                  <ShinyButton className="hero-compact hero-contact" label={english ? "Email rodrigotabaldi01@gmail.com" : "Enviar e-mail para rodrigotabaldi01@gmail.com"} href="mailto:rodrigotabaldi01@gmail.com">
-                    <Mail size={18} /> rodrigotabaldi01@gmail.com
-                  </ShinyButton>
-                  <ShinyButton className="hero-compact hero-contact" label={english ? "Message on WhatsApp: +55 66 99630-8666" : "Conversar pelo WhatsApp: +55 66 99630-8666"} href="https://wa.me/5566996308666" target="_blank" rel="noopener noreferrer">
-                    <MessageCircle size={18} /> +55 66 99630-8666
-                  </ShinyButton>
-                </div>
-                <div className="hero-social-actions" aria-label={english ? "Professional profiles" : "Redes profissionais"}>
-                  <ShinyButton className="hero-compact social-button" label={english ? "Rodrigo Tabaldi on LinkedIn (opens in new tab)" : "LinkedIn de Rodrigo Tabaldi (abre em nova aba)"} href="https://www.linkedin.com/in/rodrigotabaldi/" target="_blank" rel="noopener noreferrer">
-                    <Linkedin size={19} /> LinkedIn
-                  </ShinyButton>
-                  <ShinyButton className="hero-compact social-button" label={english ? "Rodrigo Tabaldi on GitHub (opens in new tab)" : "GitHub de Rodrigo Tabaldi (abre em nova aba)"} href="https://github.com/RodrigoTabaldi" target="_blank" rel="noopener noreferrer">
-                    <Github size={19} /> GitHub
-                  </ShinyButton>
-                </div>
-              </div>
-            </div>
-            <div className="portrait-composition">
-              <div className="portrait-frame">
-                <Image
-                  src="/images/rodrigo-original.png"
-                  alt={english ? "Rodrigo Tabaldi, software engineer" : "Rodrigo Tabaldi, engenheiro de software"}
-                  fill
-                  quality={100}
-                  sizes="(max-width: 760px) 80vw, 32vw"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-        <Projects />
-        <StackSection />
-        <Experiences />
-        <section className="contact section container" id="contato" aria-label={english ? "Email contact" : "Contato por e-mail"} data-reveal>
-          <p className="contact-invitation">
-            {english
-              ? "Have an interesting project or opportunity? Get in touch. I'm always open to new challenges."
-              : "Tem um projeto ou uma oportunidade interessante? Me chame. Estou sempre disposto a novos desafios."}
-          </p>
-          <a className="contact-email-only" href="mailto:rodrigotabaldi01@gmail.com">rodrigotabaldi01@gmail.com</a>
-        </section>
-      </main>
-      <footer className="footer">
-        <div className="container footer-inner">
-          <a href="#inicio" className="brand">rodrigo.tabaldi</a>
-          <span>{english ? "Built with Next.js & TypeScript" : "Feito com Next.js & TypeScript"}</span>
-          <a href="#inicio" className="back-top">{english ? "Back to top" : "Voltar ao topo"} <ArrowUp size={17} /></a>
-        </div>
-      </footer>
-      <Motion />
-    </>
-  );
+  return <>
+    <a className="skip" href="#conteudo">Pular para o conteúdo</a>
+    <header className="topbar wrap"><a className="brand" href="#inicio" aria-label="Rodrigo Tabaldi, início"><span className="terminal-mark">›_</span> RT<span>.</span></a><nav aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#stack">Skills</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#blog">Blog</a></nav><div className="nav-social"><a href="https://www.linkedin.com/in/rodrigotabaldi/" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="https://github.com/RodrigoTabaldi" aria-label="GitHub"><Github size={17}/></a><a href="mailto:rodrigotabaldi01@gmail.com" aria-label="Enviar e-mail para rodrigotabaldi01@gmail.com" title="rodrigotabaldi01@gmail.com"><Mail size={17}/></a><a href="https://wa.me/5566996308666" target="_blank" rel="noreferrer" aria-label="WhatsApp: +55 66 99630-8666" title="WhatsApp: +55 66 99630-8666"><MessageCircle size={17}/></a></div><a className="header-contact" href="#contato">Vamos conversar <ArrowUpRight size={16} /></a><LanguageSwitcher /></header>
+    <main id="conteudo"><section className="hero wrap" id="inicio"><div className="hero-copy"><h1>Rodrigo<br />Tabaldi<span>.</span></h1><p className="hero-lead"><b>Engenheiro de Software</b> · Backend · Full Stack</p><p className="hero-description">Focado em construir produtos de software escaláveis e aplicações web modernas.</p><p className="hero-english">✦ &nbsp; Inglês avançado</p><div className="hero-actions"><a className="button-primary" href="#projetos">Ver projetos <ArrowUpRight size={16}/></a><a className="button-secondary" href="https://www.linkedin.com/in/rodrigotabaldi/" target="_blank" rel="noreferrer">Ver currículo <ArrowUpRight size={16}/></a></div><div className="hero-technologies">{[{name:"C#",icon:"csharp-color"},{name:".NET",icon:"dotnet"},{name:"Python",icon:"python"},{name:"React",icon:"react-color"},{name:"TypeScript",icon:"typescript"},{name:"Node.js",icon:"nodejs-color"},{name:"Nest.js",icon:"nestjs-color"}].map(tech => <div key={tech.name}><Image src={'/technology-icons/' + tech.icon + '.svg'} alt="" width={37} height={37}/><span>{tech.name}</span></div>)}</div></div><div className="hero-photo"><Image src="/images/rodrigo-sem-fundo.png" alt="Rodrigo Tabaldi" fill priority sizes="(max-width: 800px) 90vw, 40vw" /></div><a className="scroll-cue" href="#sobre" aria-label="Rolar para sobre mim"><span/></a></section>
+      <AboutReference />
+      <section className="work section" id="projetos"><div className="wrap"><div className="projects-title"><div className="projects-kicker"><span/>PROJETOS<span/></div><h2>Trabalhos <em>selecionados</em></h2><p>Uma seleção de projetos que transformam ideias em soluções reais, da arquitetura à experiência de uso.</p></div><div className="project-cards">{projects.map(project => <details className="project-tile" key={project.slug}><summary><div className="tile-image"><Image src={project.cover ?? project.image} alt={`Logo do projeto ${project.name}`} fill sizes="(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 30vw"/><span className="tile-category">{project.category}</span></div><div className="tile-body"><div className="tile-title"><div className="tile-logo">{project.cover ? <Image src={project.cover} alt="" fill sizes="40px"/> : <span>{project.name.charAt(0)}</span>}</div><div><h3>{project.name}</h3><span>{project.tagline}</span></div><span className="tile-arrow"><ArrowUpRight size={17}/></span></div><p>{project.description}</p><div className="tile-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div><div className="tile-footer"><span>Conhecer projeto</span><ArrowUpRight size={17}/></div></div></summary><div className="tile-details"><ul>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul><p>{project.status}</p><div className="project-links"><a href={`https://github.com/RodrigoTabaldi/${project.repo}`} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a>{project.website && <a href={project.website} target="_blank" rel="noreferrer">Visitar projeto <ArrowUpRight size={16}/></a>}</div></div></details>)}</div></div></section>
+      <section className="blog wrap section" id="blog"><div className="section-label"><span>05 / BLOG</span><span>IDEIAS, APRENDIZADOS E PROCESSOS</span></div><div className="blog-grid"><h2>O que anda<br />na minha <em>mente.</em></h2><div><p>Um espaço para compartilhar descobertas sobre desenvolvimento, arquitetura e os desafios de construir software.</p><div className="empty-post"><span>EM BREVE</span><p>As primeiras publicações estão a caminho.</p><ArrowUpRight size={22} /></div></div></div></section>
+      <section className="contact" id="contato"><div className="wrap"><div className="section-label light"><span>06 / CONTATO</span><span>VAMOS CRIAR ALGO JUNTOS?</span></div><p className="eyebrow">TEM UMA IDEIA OU OPORTUNIDADE?</p><h2>Vamos fazer<br /><em>acontecer.</em> <span>↗</span></h2><div className="contact-bottom"><a className="email" href="mailto:rodrigotabaldi01@gmail.com">rodrigotabaldi01@gmail.com <ArrowUpRight size={22} /></a><div><a href="https://github.com/RodrigoTabaldi" target="_blank" rel="noreferrer"><Github size={17} /> GitHub ↗</a><a href="https://www.linkedin.com/in/rodrigotabaldi/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn ↗</a><a href="https://wa.me/5566996308666" target="_blank" rel="noreferrer">WhatsApp ↗</a></div></div><footer><span>© RODRIGO TABALDI</span><span>FEITO COM INTENÇÃO E CÓDIGO.</span><a href="#inicio">VOLTAR AO TOPO ↑</a></footer></div></section>
+    </main>
+  </>;
 }
+
