@@ -250,3 +250,7 @@ body:before{display:none}
   .tile-image { height: auto; aspect-ratio: 16 / 10; }
   .contact-bottom > div { gap: 18px; }
 }
+
+/* Blue glow follows the transparent portrait silhouette. */
+.hero-photo-image img{filter:drop-shadow(0 0 1px #008cff) drop-shadow(0 0 2px rgba(0,115,255,.8)) drop-shadow(0 15px 35px rgba(0,0,0,.5))}
+
